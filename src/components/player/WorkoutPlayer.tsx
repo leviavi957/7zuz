@@ -148,12 +148,21 @@ export function WorkoutPlayer({ workout, preview = false }: WorkoutPlayerProps) 
       className={cn(
         'fixed inset-0 z-50 isolate grid grid-rows-[auto_minmax(0,1fr)_auto] gap-3 overflow-hidden bg-background p-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] text-foreground landscape:min-[40rem]:grid-cols-[minmax(0,1fr)_22rem] landscape:min-[40rem]:grid-rows-[auto_minmax(0,1fr)]',
         !fs && 'md:p-6',
+        fs && 'bg-black',
       )}
     >
       <BackgroundShapes />
 
       {/* One tap on the stage toggles the controls. */}
-      <div onClick={controls.toggle} className="relative col-start-1 row-start-2 min-h-0">
+      <div
+        onClick={controls.toggle}
+        className={cn(
+          'min-h-0',
+          fs
+            ? cn('absolute inset-0 dark', isRest ? 'bg-background' : 'bg-black')
+            : 'relative col-start-1 row-start-2',
+        )}
+      >
         {isRest ? (
           <RestScreen
             step={step}
@@ -184,7 +193,13 @@ export function WorkoutPlayer({ workout, preview = false }: WorkoutPlayerProps) 
         className="absolute inset-x-0 top-0 z-10"
       />
 
-      <IdleFade visible={controls.visible} className="col-start-1 row-start-1 flex flex-col gap-1.5">
+      <IdleFade
+        visible={controls.visible}
+        className={cn(
+          'flex flex-col gap-1.5',
+          fs ? 'absolute inset-x-3 top-[max(0.75rem,env(safe-area-inset-top))] z-10' : 'col-start-1 row-start-1',
+        )}
+      >
         <BasadMark />
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
@@ -209,7 +224,14 @@ export function WorkoutPlayer({ workout, preview = false }: WorkoutPlayerProps) 
         </div>
       </IdleFade>
 
-      <div className="col-start-1 row-start-3 flex min-h-0 flex-col gap-3 landscape:min-[40rem]:col-start-2 landscape:min-[40rem]:row-span-2 landscape:min-[40rem]:row-start-1 landscape:min-[40rem]:justify-end">
+      <div
+        className={cn(
+          'flex min-h-0 flex-col gap-3',
+          fs
+            ? 'dark absolute inset-x-0 bottom-0 z-10 flex-row flex-wrap items-center gap-x-4 gap-y-2 bg-background/75 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-foreground backdrop-blur-md [&_[role=progressbar]]:w-16 [&_h2]:text-base [&>div:not([class*=transition-opacity])]:p-2'
+            : 'col-start-1 row-start-3 landscape:min-[40rem]:col-start-2 landscape:min-[40rem]:row-span-2 landscape:min-[40rem]:row-start-1 landscape:min-[40rem]:justify-end',
+        )}
+      >
         {music.available && music.enabled && music.blocked ? (
           <Button variant="secondary" className="self-start" onClick={music.start}>
             <Music />
@@ -229,7 +251,10 @@ export function WorkoutPlayer({ workout, preview = false }: WorkoutPlayerProps) 
             מושהה
           </Badge>
         ) : null}
-        <IdleFade visible={controls.visible} className="flex flex-col gap-2">
+        <IdleFade
+          visible={controls.visible}
+          className={cn('flex gap-2', fs ? 'min-w-0 flex-1 flex-row flex-wrap items-center justify-end' : 'flex-col')}
+        >
           {upNext ? (
             <p className="self-start rounded-full bg-card px-4 py-2 text-sm shadow-soft">
               הבא: <span className="font-medium">{upNext.exercise.name}</span> ·{' '}
